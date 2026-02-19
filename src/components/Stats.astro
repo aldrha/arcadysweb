@@ -1,0 +1,30 @@
+---
+const stats = [
+  { label: 'Años de Experiencia', value: '5', suffix: '+' },
+  { label: 'Clientes Felices', value: '25', suffix: '+' },
+  { label: 'Horas de Soporte', value: '200', suffix: '+' },
+  { label: 'Horas de Desarrollo', value: '5500', suffix: '+' }
+];
+---
+
+<section class="py-20 relative overflow-hidden bg-brand-primary">
+  <div class="container mx-auto px-6 relative z-10">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+      {stats.map(stat => (
+        <div class="text-center text-brand-dark">
+          <div class="text-4xl lg:text-6xl font-black font-outfit mb-2">
+            {stat.value}{stat.suffix}
+          </div>
+          <div class="text-brand-dark/80 font-bold uppercase tracking-widest text-xs lg:text-sm">
+            {stat.label}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  
+  <!-- Subtle decoration -->
+  <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+     <div class="absolute top-0 right-0 w-[400px] h-full bg-white/20 skew-x-[-20deg] translate-x-32"></div>
+  </div>
+</section>

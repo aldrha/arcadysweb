@@ -1,0 +1,92 @@
+---
+
+---
+
+<footer class="pt-24 pb-12 border-t border-white/5">
+  <div class="container mx-auto px-6">
+    <div class="grid lg:grid-cols-4 gap-12 mb-16">
+      <div class="lg:col-span-2">
+        <a href="/" class="flex items-center gap-3 mb-8 group">
+          <img
+            src="/logo-final.png"
+            alt="Arcadys Web Logo"
+            class="h-10 w-auto opacity-80 group-hover:opacity-100 transition-opacity"
+          />
+          <span class="text-2xl font-black font-outfit text-white"
+            >Arcadys<span class="text-brand-primary">Web</span></span
+          >
+        </a>
+        <p class="text-gray-400 text-lg max-w-sm mb-8 leading-relaxed">
+          Diseñamos y desarrollamos el futuro digital de tu empresa. Expertos en
+          sistemas de alta conversión y software a medida.
+        </p>
+        <div class="flex gap-4">
+          {
+            ["Twitter", "Instagram", "LinkedIn", "GitHub"].map((social) => (
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-gray-400 hover:text-brand-primary hover:border-brand-primary transition-all"
+              >
+                <span class="sr-only">{social}</span>
+                <div class="w-5 h-5 bg-current opacity-20 rounded-sm" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white mb-8">Navegación</h4>
+        <ul class="space-y-4">
+          {
+            [
+              "Inicio",
+              "Sistema de Rifas",
+              "Servicios",
+              "Portafolio",
+              "Contacto",
+            ].map((item) => (
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-brand-primary transition-colors"
+                >
+                  {item}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white mb-8">Legal</h4>
+        <ul class="space-y-4">
+          {
+            ["Privacidad", "Términos", "Cookies"].map((item) => (
+              <li>
+                <a
+                  href="#"
+                  class="text-gray-400 hover:text-brand-primary transition-colors"
+                >
+                  {item}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="pt-12 border-t border-white/5 text-center text-gray-500 text-sm"
+    >
+      <p>
+        © {new Date().getFullYear()} Arcadys Web. Todos los derechos reservados.
+      </p>
+      <p class="mt-2 text-gray-600 italic">
+        Programado con pasión en Venezuela.
+      </p>
+    </div>
+  </div>
+</footer>

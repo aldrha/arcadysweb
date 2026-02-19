@@ -1,0 +1,89 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import ScrollToTop from "../components/ScrollToTop.astro";
+
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const {
+    title,
+    description = "Agencia Boutique de Desarrollo Web y Móvil. Expertos en Sistemas SaaS de Rifas y Sorteos avanzados.",
+} = Astro.props;
+
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="description" content={description} />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/png" href="/favicon-1.png" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title} | Arcadys Web</title>
+
+        <!-- Fuentes -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+
+        <style is:global>
+            :root {
+                --accent: 45, 206, 137;
+                --accent-light: 16, 185, 129;
+                --accent-dark: 6, 95, 70;
+            }
+            body {
+                background-color: #0a0a0b;
+                color: #f9fafb;
+                font-family: "Inter", sans-serif;
+            }
+            h1,
+            h2,
+            h3,
+            h4,
+            .font-outfit {
+                font-family: "Outfit", sans-serif;
+            }
+            .glass {
+                background: rgba(20, 20, 22, 0.7);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .text-gradient {
+                background: linear-gradient(to right, #2dce89, #10b981);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            /* Custom scrollbar */
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            ::-webkit-scrollbar-track {
+                background: #0a0a0b;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #1f2937;
+                border-radius: 10px;
+            }
+            ::-webkit-scrollbar-thumb:hover {
+                background: #2dce89;
+            }
+        </style>
+    </head>
+    <body class="selection:bg-brand-primary/30 selection:text-brand-primary">
+        <slot />
+        <ScrollToTop />
+        <WhatsAppButton />
+    </body>
+</html>

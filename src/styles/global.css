@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+    /* Brand Colors */
+    --color-brand-dark: #0A0A0B;
+    --color-brand-dark-soft: #141416;
+    --color-brand-primary: #2DCE89;
+    --color-brand-primary-hover: #24B676;
+    --color-brand-accent: #10B981;
+
+    /* Typography */
+    --font-sans: "Inter", "Outfit", ui-sans-serif, system-ui, sans-serif;
+    --font-outfit: "Outfit", sans-serif;
+
+    /* Animations */
+    --animate-fade-in: fadeIn 0.8s ease-out forwards;
+    --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+    --animate-float: float 6s ease-in-out infinite;
+    --animate-pulse-slow: pulseSlow 4s ease-in-out infinite;
+    --animate-reveal: reveal 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+
+    @keyframes fadeIn {
+        0% {
+            opacity: 0;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeInUp {
+        0% {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    @keyframes pulseSlow {
+
+        0%,
+        100% {
+            opacity: 0.3;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: 0.6;
+            transform: scale(1.05);
+        }
+    }
+
+    @keyframes reveal {
+        0% {
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        100% {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+    }
+
+    @keyframes border-beam {
+        0% {
+            offset-distance: 0%;
+        }
+
+        100% {
+            offset-distance: 100%;
+        }
+    }
+}
+
+/* Custom Utilities */
+@utility border-beam {
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+@utility border-beam-active {
+    &::after {
+        content: "";
+        position: absolute;
+        aspect-ratio: 1;
+        width: 300px;
+        background: linear-gradient(to right, transparent, var(--color-brand-primary), transparent);
+        offset-path: rect(0 auto auto 0 round 3rem);
+        animation: border-beam 4s linear infinite;
+    }
+}
+
+@utility text-gradient {
+    background: linear-gradient(to right, #2DCE89, #10B981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@utility glass {
+    background: rgba(20, 20, 22, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@utility glass-dark {
+    background: rgba(10, 10, 11, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+@utility animation-delay-300 {
+    animation-delay: 300ms;
+}
+
+@utility animation-delay-500 {
+    animation-delay: 500ms;
+}
+
+@utility animation-delay-700 {
+    animation-delay: 700ms;
+}
+
+/* Reveal on Scroll Helper */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
