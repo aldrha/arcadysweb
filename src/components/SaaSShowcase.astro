@@ -1,77 +1,103 @@
 ---
-
+import { Image } from "astro:assets";
+import locosImg from "../assets/rifas/locos-agropecuarios.png";
 ---
 
-<section id="rifas" class="py-24 lg:py-40 relative overflow-hidden">
+<section
+  id="rifas"
+  class="py-24 lg:py-40 relative overflow-hidden bg-[#050505]"
+>
   <!-- Dynamic Background -->
   <div class="absolute inset-0 -z-10">
     <div
-      class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-brand-primary/5 blur-[150px] animate-pulse-slow"
+      class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-brand-primary/5 blur-[150px] animate-pulse-slow"
     >
     </div>
     <div
-      class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-brand-accent/5 blur-[120px] animate-pulse-slow animation-delay-500"
+      class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-brand-accent/5 blur-[120px] animate-pulse-slow animation-delay-500"
     >
     </div>
   </div>
 
   <div class="container mx-auto px-6">
-    <div class="grid lg:grid-cols-2 gap-20 items-center">
-      <!-- Mockups Concept (Apple Style) -->
-      <div class="relative order-2 lg:order-1">
+    <div class="grid lg:grid-cols-2 gap-24 items-center">
+      <!-- Mockups Realista con Locos Agropecuarios -->
+      <div class="reveal relative order-2 lg:order-1">
         <div class="relative flex justify-center items-center">
           <!-- Main Phone -->
           <div
-            class="w-[300px] h-[620px] bg-brand-dark rounded-[3.5rem] border-[10px] border-brand-dark-soft shadow-[0_50px_100px_-20px_rgba(45,206,137,0.3)] overflow-hidden relative z-20 animate-float"
+            class="w-[320px] h-[650px] bg-brand-dark rounded-[3.5rem] border-[12px] border-brand-dark-soft shadow-[0_50px_100px_-20px_rgba(45,206,137,0.2)] overflow-hidden relative z-20 animate-float"
           >
+            <!-- Dynamic Island / Notch -->
             <div
               class="absolute top-0 left-1/2 -translate-x-1/2 w-1/3 h-7 bg-brand-dark-soft rounded-b-3xl z-30"
             >
             </div>
-            <div class="w-full h-full bg-[#0F0F12] flex flex-col">
+
+            <!-- Screen Content -->
+            <div class="w-full h-full bg-[#0F0F12] relative">
+              <!-- Header Bar simulating app -->
               <div
-                class="h-16 border-b border-white/5 flex items-center px-6 justify-between"
+                class="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-black/80 to-transparent z-20 pointer-events-none"
               >
-                <div class="w-8 h-8 rounded-lg bg-brand-primary/20"></div>
-                <div class="flex gap-1">
-                  <div class="w-2 h-2 rounded-full bg-white/20"></div>
-                  <div class="w-2 h-2 rounded-full bg-white/20"></div>
-                </div>
               </div>
-              <div class="p-6 space-y-6">
-                <div
-                  class="h-44 rounded-3xl bg-gradient-to-br from-brand-primary/40 to-brand-accent/20 flex items-center justify-center relative overflow-hidden group"
-                >
+
+              <!-- Real Image Screenshot -->
+              <Image
+                src={locosImg}
+                alt="Interfaz de Rifa Plus - Locos Agropecuarios"
+                class="w-full h-full object-cover opacity-90"
+              />
+
+              <!-- Overlay Gradient for contrast -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-60"
+              >
+              </div>
+
+              <!-- UI Floating Elements over the image -->
+              <div
+                class="absolute bottom-8 left-6 right-6 p-4 glass rounded-2xl border border-white/10 shadow-lg backdrop-blur-md"
+              >
+                <div class="flex items-center gap-4 mb-3">
                   <div
-                    class="absolute inset-0 bg-[radial-gradient(circle_at_center,_white_1px,_transparent_1px)] bg-[size:20px_20px] opacity-20"
+                    class="w-10 h-10 rounded-full bg-brand-primary flex items-center justify-center text-brand-dark font-bold"
                   >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      ></path>
+                    </svg>
                   </div>
-                  <span
-                    class="text-white font-black text-xl tracking-tighter italic"
-                    >RIFA PLUS</span
-                  >
+                  <div>
+                    <div class="text-white font-bold text-sm">
+                      Ticket #10362
+                    </div>
+                    <div class="text-brand-primary text-xs">
+                      ¡Compra Confirmada!
+                    </div>
+                  </div>
                 </div>
-                <div class="space-y-4">
-                  <div class="flex justify-between items-center">
-                    <div class="h-4 w-1/2 bg-white/10 rounded-full"></div>
-                    <div class="h-6 w-12 bg-brand-primary/20 rounded-lg"></div>
+                <div
+                  class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden"
+                >
+                  <div class="w-[85%] h-full bg-brand-primary rounded-full">
                   </div>
-                  <div class="grid grid-cols-5 gap-3">
-                    {
-                      Array.from({ length: 15 }).map((_, i) => (
-                        <div
-                          class={`h-10 rounded-xl border flex items-center justify-center text-[10px] font-bold ${i === 7 ? "bg-brand-primary border-brand-primary text-brand-dark" : "border-white/10 text-gray-500 hover:border-brand-primary/50 transition-colors"}`}
-                        >
-                          {i + 1}
-                        </div>
-                      ))
-                    }
-                  </div>
-                  <div
-                    class="h-12 w-full bg-brand-primary text-brand-dark rounded-2xl flex items-center justify-center font-black text-sm shadow-lg shadow-brand-primary/20"
-                  >
-                    COMPRAR TICKET
-                  </div>
+                </div>
+                <div
+                  class="flex justify-between mt-2 text-[10px] text-gray-400"
+                >
+                  <span>Vendidos: 850</span>
+                  <span>Meta: 1000</span>
                 </div>
               </div>
             </div>
@@ -79,24 +105,34 @@
 
           <!-- Secondary Floating Elements -->
           <div
-            class="absolute -left-12 top-20 w-48 h-32 glass border-white/10 rounded-3xl p-6 z-30 animate-float animation-delay-500 shadow-2xl backdrop-blur-xl"
+            class="absolute -left-8 lg:-left-16 top-32 w-56 glass border-white/10 rounded-2xl p-5 z-30 animate-float animation-delay-500 shadow-2xl backdrop-blur-xl"
           >
-            <div class="text-brand-primary font-black text-2xl mb-1">+40%</div>
-            <div
-              class="text-gray-400 text-xs font-bold uppercase tracking-wider"
-            >
-              Conversión de Ventas
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-gray-400 text-xs font-bold uppercase"
+                >Top Comprador</span
+              >
+              <span class="text-[#FFD700]">★</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-white/20"></div>
+              <div>
+                <div class="text-white font-bold text-sm">Miguel Pereira</div>
+                <div class="text-brand-primary text-xs">100 Tickets</div>
+              </div>
             </div>
           </div>
 
           <div
-            class="absolute -right-12 bottom-32 w-48 h-32 glass border-white/10 rounded-3xl p-6 z-30 animate-float animation-delay-700 shadow-2xl backdrop-blur-xl"
+            class="absolute -right-8 lg:-right-16 bottom-40 w-52 glass border-white/10 rounded-2xl p-5 z-30 animate-float animation-delay-700 shadow-2xl backdrop-blur-xl"
           >
-            <div class="text-white font-black text-2xl mb-1">99.9%</div>
-            <div
-              class="text-gray-400 text-xs font-bold uppercase tracking-wider"
-            >
-              Uptime Garantizado
+            <div class="text-gray-400 text-xs font-bold uppercase mb-2">
+              Sorteo Activo
+            </div>
+            <div class="text-white font-black text-xl leading-tight mb-1">
+              La Vaca Jesús
+            </div>
+            <div class="text-brand-primary text-sm font-medium">
+              Faltan 3 días
             </div>
           </div>
         </div>
@@ -105,60 +141,81 @@
       <!-- Content -->
       <div class="order-1 lg:order-2">
         <div
-          class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-black text-xs uppercase tracking-[0.2em] mb-8"
+          class="reveal inline-flex items-center gap-3 px-4 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-black text-xs uppercase tracking-[0.2em] mb-8"
         >
           <span class="w-2 h-2 rounded-full bg-brand-primary animate-ping"
           ></span>
-          Sistema Flagship
+          Ecosistema SaaS Integral
         </div>
         <h2
-          class="text-5xl lg:text-7xl font-black font-outfit mb-8 leading-[1.05]"
+          class="reveal text-5xl lg:text-7xl font-black font-outfit text-white mb-8 leading-[1.05]"
         >
-          Domina el mercado con <span class="text-gradient">Rifa Plus</span>
+          Revoluciona tus Sorteos con <span class="text-gradient"
+            >Rifa Plus</span
+          >
         </h2>
-        <p class="text-gray-400 text-xl mb-12 leading-relaxed max-w-xl">
-          La evolución definitiva del software de sorteos. Una infraestructura
-          **Apple-standard** diseñada para escalar sin límites, con pagos
-          automatizados y una UX adictiva.
+        <p class="reveal text-gray-400 text-xl mb-12 leading-relaxed max-w-xl">
+          Más que una plataforma, una experiencia completa. Desde la **búsqueda
+          de tickets** hasta la **gamificación con rankings** de compradores.
+          Todo diseñado para maximizar la transparencia y la conversión.
         </p>
 
-        <div class="grid sm:grid-cols-2 gap-8 mb-16">
+        <div class="reveal grid sm:grid-cols-2 gap-x-8 gap-y-10 mb-16">
           {
             [
               {
-                title: "Checkout Instantáneo",
-                desc: "Compra tickets en < 30 seg.",
+                title: "Gamificación Real",
+                desc: "Rankings de 'Top Compradores' en tiempo real para incentivar la competencia y aumentar ventas.",
+                icon: "M13 10V3L4 14h7v7l9-11h-7z",
               },
               {
-                title: "Seguridad Militar",
-                desc: "Encripción end-to-end en pagos.",
+                title: "Portal de Autogestión",
+                desc: "Los usuarios pueden buscar y verificar sus tickets instantáneamente por cédula o teléfono.",
+                icon: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z",
               },
               {
-                title: "Dashboard Real-time",
-                desc: "Analíticas en vivo de cada venta.",
+                title: "Múltiples Sorteos",
+                desc: "Gestiona rifas simultáneas (El Burro, El Loro, La Vaca) con control total de stock y fechas.",
+                icon: "M4 6h16M4 10h16M4 14h16M4 18h16",
               },
               {
-                title: "Escalabilidad Cloud",
-                desc: "Soporta miles de visitas simultáneas.",
+                title: "Transparencia Total",
+                desc: "Historial público de sorteos pasados y ganadores para generar confianza absoluta.",
+                icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
               },
             ].map((item) => (
               <div class="group">
-                <h4 class="font-black text-white text-lg mb-2 flex items-center gap-3 group-hover:text-brand-primary transition-colors">
-                  <div class="w-1.5 h-6 bg-brand-primary rounded-full" />
+                <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-brand-primary mb-4 group-hover:bg-brand-primary group-hover:text-brand-dark transition-colors duration-300">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-6 w-6"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d={item.icon}
+                    />
+                  </svg>
+                </div>
+                <h4 class="font-black text-white text-xl mb-2 group-hover:text-brand-primary transition-colors">
                   {item.title}
                 </h4>
-                <p class="text-gray-500 text-sm leading-snug">{item.desc}</p>
+                <p class="text-gray-500 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))
           }
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-6">
+        <div class="reveal flex flex-col sm:flex-row gap-6">
           <a
-            href="#contacto"
+            href="/rifa-plus"
             class="group bg-brand-primary hover:bg-brand-primary-hover text-brand-dark px-10 py-5 rounded-2xl font-black text-lg transition-all flex items-center justify-center gap-3 shadow-[0_20px_40px_-10px_rgba(45,206,137,0.3)] hover:-translate-y-1"
           >
-            Adquirir Plataforma
+            Ver Funcionalidad Completa
             <svg
               xmlns="http://www.w3.org/2000/svg"
               class="h-6 w-6 group-hover:translate-x-1 transition-transform"
@@ -170,14 +227,8 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
-                d="M13 5l7 7m0 0l-7 7m7-7H3"></path>
+                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
             </svg>
-          </a>
-          <a
-            href="#"
-            class="px-10 py-5 rounded-2xl font-black text-lg glass text-white hover:bg-white/10 transition-all text-center"
-          >
-            Ver Demo en Vivo
           </a>
         </div>
       </div>
