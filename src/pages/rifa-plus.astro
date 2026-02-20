@@ -1,7 +1,13 @@
 ---
-import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
+import buscadorSmartImg from "../assets/rifas/buscador-smart.png";
+import gamificacionImg from "../assets/rifas/gamificacion.png";
 import locosImg from "../assets/rifas/locos-agropecuarios.png";
+import mobileFirstImg from "../assets/rifas/mobile-first.png";
+import panelControlImg from "../assets/rifas/panel-control.png";
+import pasarelaPagoImg from "../assets/rifas/pasarela-pago.png";
+import seleccionVisualImg from "../assets/rifas/seleccion-visual.png";
+import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout 
@@ -200,12 +206,12 @@ import locosImg from "../assets/rifas/locos-agropecuarios.png";
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <!-- Feature Cards con diseño Glass/Dark -->
             {[
-                { title: "Selección Visual", desc: "Elige tu número de la suerte visualmente. Rangos, terminaciones y botones rápidos.", icon: "🎯" },
-                { title: "Pasarela Multi-Pago", desc: "Zelle, Binance, Pago Móvil, PayPal. No pierdas ni una venta por falta de opciones.", icon: "💳" },
-                { title: "Gamificación", desc: "Rankings en vivo de 'Top Compradores'. Activa el ego y dispara las ventas promedio.", icon: "🏆" },
-                { title: "Buscador Smart", desc: "Tus clientes verifican sus tickets en segundos con su cédula. Cero soporte manual.", icon: "🔍" },
-                { title: "Panel de Control", desc: "Analíticas financieras, gráficos de ventas y control total de sorteos.", icon: "📊" },
-                { title: "Mobile First", desc: "Diseñado para dedos, no para mouse. UX perfecta en cualquier celular.", icon: "📱" }
+                { title: "Selección Visual", desc: "Elige tu número de la suerte visualmente. Rangos, terminaciones y botones rápidos.", icon: "🎯", image: seleccionVisualImg },
+                { title: "Pasarela Multi-Pago", desc: "Zelle, Binance, Pago Móvil, PayPal. No pierdas ni una venta por falta de opciones.", icon: "💳", image: pasarelaPagoImg },
+                { title: "Gamificación", desc: "Rankings en vivo de 'Top Compradores'. Activa el ego y dispara las ventas promedio.", icon: "🏆", image: gamificacionImg },
+                { title: "Buscador Smart", desc: "Tus clientes verifican sus tickets en segundos con su cédula. Cero soporte manual.", icon: "🔍", image: buscadorSmartImg },
+                { title: "Panel de Control", desc: "Analíticas financieras, gráficos de ventas y control total de sorteos.", icon: "📊", image: panelControlImg },
+                { title: "Mobile First", desc: "Diseñado para dedos, no para mouse. UX perfecta en cualquier celular.", icon: "📱", image: mobileFirstImg }
             ].map((feature, i) => (
                 <div class="group relative p-8 rounded-3xl bg-[#0F0F12] border border-white/5 hover:border-brand-primary/30 transition-all duration-500 overflow-hidden hover:-translate-y-2">
                     <div class="absolute top-0 right-0 p-6 text-6xl opacity-5 grayscale group-hover:grayscale-0 group-hover:opacity-10 transition-all duration-500">{feature.icon}</div>
@@ -218,10 +224,8 @@ import locosImg from "../assets/rifas/locos-agropecuarios.png";
                     <p class="text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors">{feature.desc}</p>
                     
                     <!-- Screenshot Placeholder -->
-                    <div class="mt-8 w-full aspect-[4/3] rounded-xl bg-black/50 border border-white/5 relative overflow-hidden group-hover:border-brand-primary/20 transition-colors">
-                        <div class="absolute inset-0 flex items-center justify-center text-gray-700 font-mono text-xs uppercase tracking-widest">
-                            Vista previa del sistema
-                        </div>
+                    <div class="mt-8 w-full aspect-video rounded-xl bg-[#0F0F12] border border-white/5 relative overflow-hidden group-hover:border-brand-primary/20 transition-colors">
+                        <Image src={feature.image} alt={feature.title} class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
                     </div>
                 </div>
             ))}
@@ -300,7 +304,7 @@ import locosImg from "../assets/rifas/locos-agropecuarios.png";
                         <div x-show="active === 3" x-collapse>
                             <div class="px-8 pb-8 pt-0 pl-[4.5rem]">
                                 <p class="text-gray-400 text-lg leading-relaxed border-l-2 border-brand-primary/30 pl-6">
-                                    <strong class="text-white">CERO COMISIONES.</strong> El dinero es 100% tuyo. No somos intermediarios. Solo pagas por la tecnología (licencia del software) y listo.
+                                    <strong class="text-white">CERO COMISIONES POR VENTA.</strong> Tus ganancias son 100% tuyas. A diferencia de otros que te quitan un porcentaje, nosotros solo cobramos una <strong>pequeña mensualidad fija</strong> por el mantenimiento de tu servidor y soporte técnico. Vendas lo que vendas, pagas lo mismo.
                                 </p>
                             </div>
                         </div>
@@ -335,7 +339,7 @@ import locosImg from "../assets/rifas/locos-agropecuarios.png";
           </p>
           
           <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
-             <a href="https://wa.me/584120000000?text=Hola,%20quiero%20cotizar%20mi%20plataforma%20RifaPlus%20ahora" target="_blank" class="group bg-brand-dark text-white px-12 py-6 rounded-full font-black text-2xl hover:scale-105 transition-all shadow-2xl flex items-center gap-4">
+             <a href="https://wa.me/584243677450?text=Hola,%20estoy%20interesado%20en%20profesionalizar%20mis%20sorteos%20con%20RifaPlus.%20Quiero%20más%20información%20para%20adquirir%20mi%20plataforma." target="_blank" class="group bg-brand-dark text-white px-12 py-6 rounded-full font-black text-2xl hover:scale-105 transition-all shadow-2xl flex items-center gap-4">
                 <span>Cotizar Mi Sistema Ahora</span>
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-primary group-hover:rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
              </a>
@@ -343,7 +347,7 @@ import locosImg from "../assets/rifas/locos-agropecuarios.png";
           
           <p class="mt-8 text-brand-dark/60 font-medium flex items-center justify-center gap-2">
              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-             Pago único, sin mensualidades ocultas.
+             Licencia de Pago Único + Mantenimiento Mensual Accesible.
           </p>
        </div>
     </section>
