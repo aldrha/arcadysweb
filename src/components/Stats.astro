@@ -1,19 +1,19 @@
 ---
 const stats = [
-  { label: 'Años de Experiencia', value: '5', suffix: '+' },
-  { label: 'Clientes Felices', value: '25', suffix: '+' },
-  { label: 'Horas de Soporte', value: '200', suffix: '+' },
-  { label: 'Horas de Desarrollo', value: '5500', suffix: '+' }
+  { label: 'Años de Experiencia', value: 5, suffix: '+' },
+  { label: 'Clientes Felices', value: 25, suffix: '+' },
+  { label: 'Horas de Soporte', value: 200, suffix: '+' },
+  { label: 'Horas de Desarrollo', value: 5500, suffix: '+' }
 ];
 ---
 
 <section class="py-20 relative overflow-hidden bg-brand-primary">
   <div class="container mx-auto px-6 relative z-10">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-      {stats.map(stat => (
-        <div class="text-center text-brand-dark">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12" id="stats-grid">
+      {stats.map((stat, i) => (
+        <div class="text-center text-brand-dark stat-item">
           <div class="text-4xl lg:text-6xl font-black font-outfit mb-2">
-            {stat.value}{stat.suffix}
+            <span class="stat-counter" data-target={stat.value}>0</span>{stat.suffix}
           </div>
           <div class="text-brand-dark/80 font-bold uppercase tracking-widest text-xs lg:text-sm">
             {stat.label}
@@ -28,3 +28,41 @@ const stats = [
      <div class="absolute top-0 right-0 w-[400px] h-full bg-white/20 skew-x-[-20deg] translate-x-32"></div>
   </div>
 </section>
+
+<script>
+  const grid = document.getElementById('stats-grid');
+  if (!grid) throw new Error('stats-grid not found');
+
+  const animateCounter = (el: HTMLElement) => {
+    const target = parseInt(el.dataset.target ?? '0', 10);
+    const duration = 1800;
+    let startTime: number | null = null;
+
+    const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+    const step = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      el.textContent = String(Math.floor(easeOutCubic(progress) * target));
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = String(target);
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          grid.querySelectorAll<HTMLElement>('.stat-counter').forEach(animateCounter);
+          observer.disconnect();
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  observer.observe(grid);
+</script>

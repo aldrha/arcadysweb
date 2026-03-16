@@ -13,7 +13,6 @@ import Footer from "../components/Footer.astro";
 ---
 
 <Layout title="Expertos en Desarrollo Web y Sistemas de Rifas SaaS">
-	<Header />
 	<main>
 		<Hero />
 		<SaaSShowcase />
@@ -24,23 +23,4 @@ import Footer from "../components/Footer.astro";
 		<CTA />
 		<Contact />
 	</main>
-	<Footer />
-
-	<script>
-		// Reveal on Scroll Logic
-		const revealElements = document.querySelectorAll(".reveal");
-
-		const revealObserver = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						entry.target.classList.add("active");
-					}
-				});
-			},
-			{ threshold: 0.1 },
-		);
-
-		revealElements.forEach((el) => revealObserver.observe(el));
-	</script>
 </Layout>

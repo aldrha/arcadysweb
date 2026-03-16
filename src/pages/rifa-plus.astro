@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import buscadorSmartImg from "../assets/rifas/buscador-smart.png";
 import gamificacionImg from "../assets/rifas/gamificacion.png";
-import locosImg from "../assets/rifas/locos-agropecuarios.png";
+import locosImg from "../assets/rifas/rifapluspro.png";
 import mobileFirstImg from "../assets/rifas/mobile-first.png";
 import panelControlImg from "../assets/rifas/panel-control.png";
 import pasarelaPagoImg from "../assets/rifas/pasarela-pago.png";
@@ -63,7 +63,7 @@ import Layout from "../layouts/Layout.astro";
             </span>
             <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
           </a>
-          <a href="#video-demo" class="w-full sm:w-auto px-10 py-5 glass text-white rounded-full font-bold text-xl hover:bg-white/10 transition-all border border-white/10 flex items-center justify-center gap-3 hover:-translate-y-1">
+          <a href="#video-demo" class="w-full sm:w-auto px-10 py-5 glass text-white rounded-full font-bold text-xl hover:bg-white/10 transition-all border border-white/10 flex items-center justify-center gap-3 hover:-translate-y-1" @click.prevent="const player = document.querySelector('[x-data=\'{ playing: false }\']'); if(player) player.__x.$data.playing = true; document.querySelector('.perspective-1000').scrollIntoView({ behavior: 'smooth', block: 'center' });">
             <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </div>
@@ -71,43 +71,77 @@ import Layout from "../layouts/Layout.astro";
           </a>
         </div>
 
-        <!-- Dashboard Mockup (Perspective Hook) -->
-        <div class="reveal relative max-w-7xl mx-auto perspective-1000 group">
-           <div class="relative rounded-xl overflow-hidden border border-white/10 shadow-[0_0_100px_rgba(45,206,137,0.15)] bg-[#0F0F12] transform rotate-x-12 group-hover:rotate-x-0 transition-transform duration-1000 ease-out origin-center">
-               <div class="absolute top-0 left-0 right-0 h-14 bg-[#151518] border-b border-white/5 flex items-center px-6 gap-3 z-20">
+        <!-- Dashboard Video Player (Primary Focus) -->
+        <div class="reveal relative max-w-5xl mx-auto perspective-1000 group">
+           <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_100px_rgba(45,206,137,0.2)] bg-[#0F0F12] transform transition-all duration-1000 ease-out origin-center hover:scale-105 active:scale-100 cursor-pointer"
+                x-data="{ playing: false }"
+                @click="playing = true"
+           >
+                <!-- Browser-like Header -->
+                <div class="absolute top-0 left-0 right-0 h-12 bg-[#151518] border-b border-white/5 flex items-center px-6 gap-3 z-30">
                   <div class="flex gap-2">
-                    <div class="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
-                    <div class="w-3 h-3 rounded-full bg-[#FFBD2E]"></div>
-                    <div class="w-3 h-3 rounded-full bg-[#27C93F]"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></div>
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></div>
                   </div>
-                  <div class="w-full max-w-md h-8 bg-[#0A0A0B] rounded-lg mx-auto flex items-center justify-center text-gray-600 text-xs font-mono">
-                     admin.brutal-sorteos.com/dashboard/analytics
+                  <div class="w-full max-w-sm h-7 bg-[#0A0A0B] rounded-md mx-auto flex items-center justify-center text-gray-600 text-[10px] font-mono tracking-tight">
+                     demo.rifaplus.com/sorteo-en-vivo
                   </div>
-               </div>
-               
-               <div class="relative aspect-[16/9] pt-14">
-                  <!-- Blurred Placeholder for now, can be replaced with real dash screenshot -->
-                  <div class="absolute inset-0 bg-[#0A0A0B] flex items-center justify-center group-hover:scale-105 transition-transform duration-1000">
-                      <Image src={locosImg} alt="Dashboard RifaPlus" class="w-full h-full object-cover opacity-90" />
-                      <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-80"></div>
-                  </div>
-                  
-                  <!-- Floating Success Metrics -->
-                  <div class="absolute bottom-12 left-12 p-6 glass rounded-2xl border border-white/10 backdrop-blur-xl animate-float">
-                      <div class="text-gray-400 text-sm font-bold uppercase mb-1">Ventas Hoy</div>
-                      <div class="text-4xl font-black text-white">$12,450.00</div>
-                      <div class="text-brand-primary text-sm font-bold mt-2">↑ 24% vs ayer</div>
-                  </div>
+                </div>
+                
+                <div class="relative aspect-video pt-12">
+                   <!-- Video Placeholder -->
+                   <div x-show="!playing" class="absolute inset-0 bg-[#0A0A0B] flex items-center justify-center overflow-hidden">
+                       <Image src={locosImg} alt="Dashboard RifaPlus" class="w-full h-full object-cover opacity-40 blur-[2px]" />
+                       
+                       <!-- Background details -->
+                       <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+                       
+                       <!-- Play button logic -->
+                       <div class="relative z-10 flex flex-col items-center gap-6">
+                           <div class="relative">
+                             <div class="absolute inset-0 rounded-full bg-brand-primary/20 animate-ping scale-150"></div>
+                             <div class="relative w-24 h-24 rounded-full bg-brand-primary shadow-[0_0_50px_rgba(45,206,137,0.4)] flex items-center justify-center hover:bg-brand-primary-hover transition-colors">
+                               <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-brand-dark fill-current ml-1" viewBox="0 0 24 24">
+                                 <path d="M8 5v14l11-7z"/>
+                               </svg>
+                             </div>
+                           </div>
+                           <div class="text-white font-black text-2xl tracking-wide uppercase">Ver Demo en Acción</div>
+                       </div>
+                       
+                       <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-90"></div>
+                   </div>
 
-                  <div class="absolute top-32 right-12 p-6 glass rounded-2xl border border-white/10 backdrop-blur-xl animate-float animation-delay-500">
-                      <div class="text-gray-400 text-sm font-bold uppercase mb-1">Usuarios Activos</div>
-                      <div class="text-4xl font-black text-white">1,208</div>
-                      <div class="flex -space-x-2 mt-3">
-                         <div class="w-8 h-8 rounded-full bg-blue-500 border-2 border-[#151518]"></div>
-                         <div class="w-8 h-8 rounded-full bg-purple-500 border-2 border-[#151518]"></div>
-                         <div class="w-8 h-8 rounded-full bg-yellow-500 border-2 border-[#151518]"></div>
-                         <div class="w-8 h-8 rounded-full bg-gray-700 border-2 border-[#151518] flex items-center justify-center text-[10px] text-white font-bold">+1k</div>
-                      </div>
+                   <!-- Actual Video (Iframe ready) -->
+                   <div x-show="playing" class="absolute inset-0" style="display: none;">
+                      <!-- REEMPLAZAR VIDEO_ID CUANDO TENGAS EL VIDEO -->
+                      <iframe
+                        x-bind:src="playing ? 'https://www.youtube.com/embed/VIDEO_ID_AQUI?rel=0&modestbranding=1&autoplay=1' : ''"
+                        class="w-full h-full"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                      ></iframe>
+                   </div>
+                </div>
+           </div>
+           
+           <!-- Floating Metrics -->
+           <div class="absolute -bottom-10 -left-6 p-5 glass rounded-2xl border border-white/10 backdrop-blur-xl animate-float z-40 hidden md:block">
+               <div class="text-gray-500 text-[10px] font-black uppercase mb-1 tracking-widest">Ventas Hoy</div>
+               <div class="text-3xl font-black text-white">$12,450</div>
+               <div class="text-brand-primary text-[10px] font-bold mt-1">+24% vs ayer</div>
+           </div>
+
+           <div class="absolute -top-6 -right-6 p-5 glass rounded-2xl border border-white/10 backdrop-blur-xl animate-float animation-delay-700 z-40 hidden md:block">
+               <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                  </div>
+                  <div>
+                    <div class="text-white font-bold text-sm">Escalable</div>
+                    <div class="text-gray-500 text-[10px]">99.9% Uptime</div>
                   </div>
                </div>
            </div>
@@ -125,25 +159,25 @@ import Layout from "../layouts/Layout.astro";
             
             <!-- Pain: Modo Tradicional -->
             <div class="space-y-8 opacity-80 hover:opacity-100 transition-opacity">
-                <h3 class="text-3xl font-bold text-gray-500 mb-8 border-l-4 border-gray-700 pl-6">
+                <h3 class="reveal text-3xl font-bold text-gray-500 mb-8 border-l-4 border-gray-700 pl-6">
                     El "Modo Antiguo" <br/> <span class="text-red-500">Te Hace Perder Dinero</span>
                 </h3>
                 <ul class="space-y-6">
-                   <li class="flex items-start gap-4">
+                   <li class="reveal flex items-start gap-4">
                       <div class="w-8 h-8 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 shrink-0 mt-1">✕</div>
                       <div>
                          <h4 class="text-lg font-bold text-gray-300">Excel Infinitos</h4>
                          <p class="text-gray-500 text-sm">Horas perdidas copiando datos y corrigiendo errores de dedo.</p>
                       </div>
                    </li>
-                   <li class="flex items-start gap-4">
+                   <li class="reveal flex items-start gap-4">
                       <div class="w-8 h-8 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 shrink-0 mt-1">✕</div>
                       <div>
                          <h4 class="text-lg font-bold text-gray-300">Validación Manual</h4>
                          <p class="text-gray-500 text-sm">"Ya te transferí"... revisar el banco 500 veces al día.</p>
                       </div>
                    </li>
-                   <li class="flex items-start gap-4">
+                   <li class="reveal flex items-start gap-4">
                       <div class="w-8 h-8 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 shrink-0 mt-1">✕</div>
                       <div>
                          <h4 class="text-lg font-bold text-gray-300">Desconfianza</h4>
@@ -154,7 +188,7 @@ import Layout from "../layouts/Layout.astro";
             </div>
 
             <!-- Gain: Modo RifaPlus -->
-            <div class="p-10 rounded-[3rem] bg-brand-primary/5 border border-brand-primary/20 relative overflow-hidden group">
+            <div class="reveal p-10 rounded-[3rem] bg-brand-primary/5 border border-brand-primary/20 relative overflow-hidden group">
                 <div class="absolute inset-0 bg-brand-primary/5 blur-3xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
                 
                 <h3 class="relative z-10 text-4xl font-black text-white mb-8 pl-6 border-l-4 border-brand-primary">
@@ -195,43 +229,76 @@ import Layout from "../layouts/Layout.astro";
     <section class="py-32 relative">
       <div class="container mx-auto px-6">
         <div class="text-center mb-20">
-            <h2 class="text-5xl lg:text-6xl font-black font-outfit text-white mb-6">
+            <h2 class="reveal text-5xl lg:text-6xl font-black font-outfit text-white mb-6">
                 Dominio Total del Juego
             </h2>
-            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+            <p class="reveal text-xl text-gray-400 max-w-2xl mx-auto">
                 Herramientas diseñadas obsesivamente para la conversión.
             </p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Feature Cards con diseño Glass/Dark -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <!-- Feature Cards con diseño SaaS High-End -->
             {[
-                { title: "Selección Visual", desc: "Elige tu número de la suerte visualmente. Rangos, terminaciones y botones rápidos.", icon: "🎯", image: seleccionVisualImg },
-                { title: "Pasarela Multi-Pago", desc: "Zelle, Binance, Pago Móvil, PayPal. No pierdas ni una venta por falta de opciones.", icon: "💳", image: pasarelaPagoImg },
-                { title: "Gamificación", desc: "Rankings en vivo de 'Top Compradores'. Activa el ego y dispara las ventas promedio.", icon: "🏆", image: gamificacionImg },
-                { title: "Buscador Smart", desc: "Tus clientes verifican sus tickets en segundos con su cédula. Cero soporte manual.", icon: "🔍", image: buscadorSmartImg },
-                { title: "Panel de Control", desc: "Analíticas financieras, gráficos de ventas y control total de sorteos.", icon: "📊", image: panelControlImg },
-                { title: "Mobile First", desc: "Diseñado para dedos, no para mouse. UX perfecta en cualquier celular.", icon: "📱", image: mobileFirstImg }
+                { title: "Selección Visual", desc: "Elige tu número de la suerte visualmente. Rangos, terminaciones y botones rápidos.", icon: "🎯", image: seleccionVisualImg, type: 'browser' },
+                { title: "Pasarela Multi-Pago", desc: "Zelle, Binance, Pago Móvil, PayPal. No pierdas ni una venta por falta de opciones.", icon: "💳", image: pasarelaPagoImg, type: 'browser' },
+                { title: "Gamificación", desc: "Rankings en vivo de 'Top Compradores'. Activa el ego y dispara las ventas promedio.", icon: "🏆", image: gamificacionImg, type: 'browser' },
+                { title: "Buscador Smart", desc: "Tus clientes verifican sus tickets en segundos con su cédula. Cero soporte manual.", icon: "🔍", image: buscadorSmartImg, type: 'browser' },
+                { title: "Panel de Control", desc: "Analíticas financieras, gráficos de ventas y control total de sorteos.", icon: "📊", image: panelControlImg, type: 'browser' },
+                { title: "Mobile First", desc: "Diseñado para dedos, no para mouse. UX perfecta en cualquier celular.", icon: "📱", image: mobileFirstImg, type: 'mobile' }
             ].map((feature, i) => (
-                <div class="group relative p-8 rounded-3xl bg-[#0F0F12] border border-white/5 hover:border-brand-primary/30 transition-all duration-500 overflow-hidden hover:-translate-y-2">
-                    <div class="absolute top-0 right-0 p-6 text-6xl opacity-5 grayscale group-hover:grayscale-0 group-hover:opacity-10 transition-all duration-500">{feature.icon}</div>
+                <div class="reveal group relative p-8 rounded-[2.5rem] bg-brand-dark-soft/50 border border-white/[0.05] hover:border-brand-primary/30 transition-all duration-700 overflow-hidden flex flex-col items-center text-center">
                     
-                    <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-3xl mb-8 group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-brand-dark transition-all duration-500 shadow-xl">
-                        {feature.icon}
+                    <!-- Glow effect on hover -->
+                    <div class="absolute -top-24 -right-24 w-48 h-48 bg-brand-primary/10 rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                    <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-brand-accent/5 rounded-full blur-[80px] opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 rounded-3xl bg-white/5 flex items-center justify-center text-4xl mb-8 group-hover:scale-110 group-hover:bg-brand-primary group-hover:text-brand-dark transition-all duration-500 shadow-2xl glass mx-auto">
+                            {feature.icon}
+                        </div>
+                        
+                        <h3 class="text-2xl font-black text-white mb-4 group-hover:text-brand-primary transition-colors font-outfit uppercase tracking-tight">{feature.title}</h3>
+                        <p class="text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors mb-10 text-sm font-medium">{feature.desc}</p>
                     </div>
                     
-                    <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-brand-primary transition-colors">{feature.title}</h3>
-                    <p class="text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors">{feature.desc}</p>
-                    
-                    <!-- Screenshot Placeholder -->
-                    <div class="mt-8 w-full aspect-video rounded-xl bg-[#0F0F12] border border-white/5 relative overflow-hidden group-hover:border-brand-primary/20 transition-colors">
-                        <Image src={feature.image} alt={feature.title} class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+                    <!-- Advanced Mockup Perspective Container -->
+                    <div class="mt-auto perspective-1000 w-full">
+                        <div class="relative transition-all duration-1000 ease-out transform rotate-x-12 group-hover:rotate-x-0 group-hover:scale-110 group-hover:-translate-y-4">
+                            
+                            {feature.type === 'browser' ? (
+                                /* Browser Mockup */
+                                <div class="rounded-t-xl overflow-hidden border border-white/10 shadow-2xl bg-[#0A0A0B]">
+                                    <div class="h-6 bg-[#151518] flex items-center px-3 gap-1.5 border-b border-white/5">
+                                        <div class="w-1.5 h-1.5 rounded-full bg-white/10"></div>
+                                        <div class="w-1.5 h-1.5 rounded-full bg-white/10"></div>
+                                        <div class="w-1.5 h-1.5 rounded-full bg-white/10"></div>
+                                    </div>
+                                    <div class="aspect-video bg-[#050505] overflow-hidden">
+                                        <Image src={feature.image} alt={feature.title} class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
+                                    </div>
+                                </div>
+                            ) : (
+                                /* Mobile Mockup */
+                                <div class="relative mx-auto w-[180px] h-[320px] bg-[#0A0A0B] rounded-[2.5rem] border-[6px] border-[#151518] shadow-2xl overflow-hidden group-hover:shadow-brand-primary/20 transition-all">
+                                    <!-- Dynamic Island -->
+                                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-4 bg-[#151518] rounded-b-xl z-20"></div>
+                                    <div class="w-full h-full overflow-hidden">
+                                        <Image src={feature.image} alt={feature.title} class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
+                                    </div>
+                                </div>
+                            )}
+
+                            <!-- Decorative Shadow -->
+                            <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[80%] h-10 bg-brand-primary/20 blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity -z-10"></div>
+                        </div>
                     </div>
                 </div>
             ))}
         </div>
       </div>
     </section>
+
 
     <!-- FAQ SECTION: EXPLOSIVO & GENIAL -->
     <section class="py-32 bg-[#0A0A0B] relative overflow-hidden">
@@ -240,13 +307,13 @@ import Layout from "../layouts/Layout.astro";
         
         <div class="container mx-auto px-6 max-w-5xl relative z-10">
             <div class="text-center mb-20">
-                <span class="text-brand-primary font-bold tracking-widest uppercase mb-4 block">Dudas Frecuentes</span>
-                <h2 class="text-5xl lg:text-6xl font-black text-white">Resolvemos tus dudas <br/> <span class="text-gray-600">en segundos.</span></h2>
+                <span class="reveal text-brand-primary font-bold tracking-widest uppercase mb-4 block">Dudas Frecuentes</span>
+                <h2 class="reveal text-5xl lg:text-6xl font-black text-white">Resolvemos tus dudas <br/> <span class="text-gray-600">en segundos.</span></h2>
             </div>
             
             <div class="grid gap-6" x-data="{ active: 1 }">
                 <!-- Q1 -->
-                <div class="group relative p-1 rounded-3xl bg-gradient-to-r from-white/5 to-white/0 hover:from-brand-primary/50 hover:to-brand-accent/50 transition-all duration-500">
+                <div class="reveal group relative p-1 rounded-3xl bg-gradient-to-r from-white/5 to-white/0 hover:from-brand-primary/50 hover:to-brand-accent/50 transition-all duration-500">
                     <div class="relative bg-[#121215] rounded-[1.4rem] overflow-hidden">
                         <button @click="active === 1 ? active = null : active = 1" class="w-full px-8 py-8 flex items-center justify-between text-left focus:outline-none">
                             <div class="flex items-center gap-6">
@@ -268,7 +335,7 @@ import Layout from "../layouts/Layout.astro";
                 </div>
 
                 <!-- Q2 -->
-                <div class="group relative p-1 rounded-3xl bg-gradient-to-r from-white/5 to-white/0 hover:from-brand-primary/50 hover:to-brand-accent/50 transition-all duration-500">
+                <div class="reveal group relative p-1 rounded-3xl bg-gradient-to-r from-white/5 to-white/0 hover:from-brand-primary/50 hover:to-brand-accent/50 transition-all duration-500">
                     <div class="relative bg-[#121215] rounded-[1.4rem] overflow-hidden">
                         <button @click="active === 2 ? active = null : active = 2" class="w-full px-8 py-8 flex items-center justify-between text-left focus:outline-none">
                             <div class="flex items-center gap-6">
@@ -290,7 +357,7 @@ import Layout from "../layouts/Layout.astro";
                 </div>
 
                 <!-- Q3 -->
-                 <div class="group relative p-1 rounded-3xl bg-gradient-to-r from-white/5 to-white/0 hover:from-brand-primary/50 hover:to-brand-accent/50 transition-all duration-500">
+                 <div class="reveal group relative p-1 rounded-3xl bg-gradient-to-r from-white/5 to-white/0 hover:from-brand-primary/50 hover:to-brand-accent/50 transition-all duration-500">
                     <div class="relative bg-[#121215] rounded-[1.4rem] overflow-hidden">
                         <button @click="active === 3 ? active = null : active = 3" class="w-full px-8 py-8 flex items-center justify-between text-left focus:outline-none">
                             <div class="flex items-center gap-6">
@@ -315,7 +382,7 @@ import Layout from "../layouts/Layout.astro";
     </section>
 
     <!-- FINAL CTA: THE "MISSING PART" - DEAL CLOSER -->
-    <section id="precio" class="py-32 relative overflow-hidden bg-brand-primary">
+    <section id="contacto" class="py-32 relative overflow-hidden bg-brand-primary">
        <div class="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-10"></div>
        <div class="absolute inset-0 bg-gradient-to-b from-brand-primary via-brand-primary to-[#24B676]"></div>
        
@@ -326,26 +393,26 @@ import Layout from "../layouts/Layout.astro";
        </div>
 
        <div class="container mx-auto px-6 relative z-10 text-center">
-          <div class="inline-block bg-brand-dark/20 text-brand-dark font-black px-6 py-2 rounded-full mb-8 text-sm uppercase tracking-widest backdrop-blur-sm border border-brand-dark/10">
+          <div class="reveal inline-block bg-brand-dark/20 text-brand-dark font-black px-6 py-2 rounded-full mb-8 text-sm uppercase tracking-widest backdrop-blur-sm border border-brand-dark/10">
              Oferta Exclusiva de Lanzamiento
           </div>
           
-          <h2 class="text-5xl lg:text-7xl font-black text-brand-dark mb-8 leading-[0.9]">
+          <h2 class="reveal text-5xl lg:text-7xl font-black text-brand-dark mb-8 leading-[0.9]">
              Tu Imperio de Sorteos <br/> Empieza Hoy.
           </h2>
           
-          <p class="text-xl lg:text-2xl text-brand-dark/80 font-bold max-w-3xl mx-auto mb-12">
+          <p class="reveal text-xl lg:text-2xl text-brand-dark/80 font-bold max-w-3xl mx-auto mb-12">
              Deja de perder ventas con métodos del pasado. Automatiza, profesionaliza y factura como los grandes.
           </p>
           
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+          <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-6">
              <a href="https://wa.me/584243677450?text=Hola,%20estoy%20interesado%20en%20profesionalizar%20mis%20sorteos%20con%20RifaPlus.%20Quiero%20más%20información%20para%20adquirir%20mi%20plataforma." target="_blank" class="group bg-brand-dark text-white px-12 py-6 rounded-full font-black text-2xl hover:scale-105 transition-all shadow-2xl flex items-center gap-4">
                 <span>Cotizar Mi Sistema Ahora</span>
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brand-primary group-hover:rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
              </a>
           </div>
           
-          <p class="mt-8 text-brand-dark/60 font-medium flex items-center justify-center gap-2">
+          <p class="reveal mt-8 text-brand-dark/60 font-medium flex items-center justify-center gap-2">
              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
              Licencia de Pago Único + Mantenimiento Mensual Accesible.
           </p>
