@@ -41,7 +41,6 @@
           {
             [
               { name: "Inicio", href: "/#inicio" },
-              { name: "Sistema de Rifas", href: "/#rifas" },
               { name: "Servicios", href: "/#servicios" },
               { name: "Portafolio", href: "/#portafolio" },
               { name: "Contacto", href: "/#contacto" },
@@ -60,16 +59,19 @@
       </div>
 
       <div>
-        <h4 class="font-bold text-white mb-8">Productos</h4>
+        <h4 class="font-bold text-white mb-8">Ecosistema</h4>
         <ul class="space-y-4">
           {
             [
-              { name: "RifaPlus", href: "/rifa-plus" },
+              { name: "RifaPlus SaaS", href: "/rifa-plus" },
+              { name: "Nhoashops E-commerce", href: "https://nhoashops.com" },
               { name: "Cotizar proyecto", href: "/#contacto" },
             ].map((item) => (
               <li>
                 <a
                   href={item.href}
+                  target={item.href.startsWith("http") ? "_blank" : undefined}
+                  rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   class="text-gray-400 hover:text-brand-primary transition-colors"
                 >
                   {item.name}

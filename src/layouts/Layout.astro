@@ -12,7 +12,7 @@ interface Props {
 
 const {
     title,
-    description = "Agencia Boutique de Desarrollo Web y Móvil. Expertos en Sistemas SaaS de Rifas y Sorteos avanzados.",
+    description = "Boutique de Desarrollo Web de Autor y E-commerce Premium de alto rendimiento. Creamos plataformas digitales exquisitas que multiplican tus leads y ventas.",
     ogImage = "/og-image.png",
 } = Astro.props;
 
@@ -58,13 +58,13 @@ import "../styles/global.css";
 
         <style is:global>
             :root {
-                --accent: 45, 206, 137;
-                --accent-light: 16, 185, 129;
-                --accent-dark: 6, 95, 70;
+                --accent: 0, 168, 150;
+                --accent-light: 0, 102, 255;
+                --accent-dark: 0, 201, 255;
             }
             body {
-                background-color: #0a0a0b;
-                color: #f9fafb;
+                background-color: #040408;
+                color: #E2E8F0;
                 font-family: "Inter", sans-serif;
             }
             h1,
@@ -75,13 +75,13 @@ import "../styles/global.css";
                 font-family: "Outfit", sans-serif;
             }
             .glass {
-                background: rgba(20, 20, 22, 0.7);
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-                border: 1px solid rgba(255, 255, 255, 0.05);
+                background: rgba(10, 10, 12, 0.45);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border: 1px solid rgba(255, 255, 255, 0.06);
             }
             .text-gradient {
-                background: linear-gradient(to right, #2dce89, #10b981);
+                background: linear-gradient(to right, #00A896, #0066FF);
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
             }
@@ -98,11 +98,21 @@ import "../styles/global.css";
                 border-radius: 10px;
             }
             ::-webkit-scrollbar-thumb:hover {
-                background: #2dce89;
+                background: #00A896;
             }
         </style>
     </head>
-    <body class="selection:bg-brand-primary/30 selection:text-brand-primary">
+    <body class="selection:bg-brand-primary/20 selection:text-brand-primary">
+        <!-- Floating Film Grain Overlay for exclusive art-gallery tactile feel -->
+        <div class="noise-overlay"></div>
+
+        <div class="fixed inset-0 -z-20 bg-[#040408] overflow-hidden pointer-events-none">
+            <!-- Floating Fluid Gradient Orbs from reference image -->
+            <div class="absolute top-[-10%] left-[-15%] w-[60vw] h-[60vw] bg-[#00A896]/18 blur-[130px] rounded-full animate-drift-1"></div>
+            <div class="absolute bottom-[-10%] right-[-15%] w-[60vw] h-[60vw] bg-[#0066FF]/22 blur-[150px] rounded-full animate-drift-2"></div>
+            <div class="absolute top-[35%] right-[10%] w-[45vw] h-[45vw] bg-[#00C9FF]/14 blur-[130px] rounded-full animate-drift-3"></div>
+        </div>
+
         <Header />
         <slot />
         <Footer />

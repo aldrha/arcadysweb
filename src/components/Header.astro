@@ -1,7 +1,6 @@
 ---
 const navLinks = [
   { name: "Inicio", href: "/#inicio" },
-  { name: "Sistema de Rifas", href: "/#rifas" },
   { name: "Servicios", href: "/#servicios" },
   { name: "Portafolio", href: "/#portafolio" },
   { name: "Contacto", href: "/#contacto" },
@@ -11,18 +10,20 @@ const navLinks = [
 <header
   x-data="{ mobileMenuOpen: false, scrolled: false }"
   @scroll.window="scrolled = (window.pageYOffset > 20)"
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-  :class="scrolled ? 'py-4 glass shadow-lg shadow-brand-primary/5' : 'py-6 bg-transparent'"
+  class="fixed top-6 left-1/2 -translate-x-1/2 w-[calc(100%-3rem)] max-w-6xl z-50 transition-all duration-500 rounded-[2rem] glass py-4 px-8 shadow-2xl shadow-black/20"
+  :class="scrolled ? 'bg-black/50 backdrop-blur-2xl border border-white/10 shadow-black/50' : 'border border-white/5 bg-transparent'"
 >
-  <div class="container mx-auto px-6 flex items-center justify-between">
+  <div class="w-full flex items-center justify-between">
     <!-- Logo -->
-    <a href="/" class="flex items-center gap-3 group">
-      <img
-        src="/logo-final.png"
-        alt="Arcadys Web Logo"
-        class="h-12 w-auto group-hover:scale-105 transition-transform duration-300"
-      />
-      <span class="text-2xl font-black font-outfit tracking-tighter text-white">
+    <a href="/" class="flex items-center gap-4 group">
+      <div class="bg-slate-900 px-3 py-2.5 rounded-2xl border border-slate-800/10 shadow-lg shadow-slate-900/15 flex items-center justify-center transition-all duration-500 group-hover:scale-105 group-hover:bg-slate-950">
+        <img
+          src="/logo-final.png"
+          alt="Arcadys Web Logo"
+          class="h-7 w-auto"
+        />
+      </div>
+      <span class="text-2xl font-black font-outfit tracking-tighter text-white transition-colors duration-300 group-hover:text-brand-primary">
         Arcadys<span class="text-brand-primary">Web</span>
       </span>
     </a>
@@ -33,7 +34,7 @@ const navLinks = [
         navLinks.map((link) => (
           <a
             href={link.href}
-            class="text-sm font-medium text-gray-400 hover:text-brand-primary transition-colors tracking-wide"
+            class="text-sm font-medium text-slate-300 hover:text-brand-primary transition-colors tracking-wide"
           >
             {link.name}
           </a>
@@ -41,7 +42,7 @@ const navLinks = [
       }
       <a
         href="#contacto"
-        class="bg-brand-primary hover:bg-brand-primary-hover text-brand-dark px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-lg shadow-brand-primary/20 hover:-translate-y-0.5"
+        class="bg-gradient-to-r from-brand-primary to-brand-accent text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-lg shadow-brand-primary/10 hover:-translate-y-0.5 hover:shadow-brand-primary/20"
       >
         Cotiza tu proyecto
       </a>
@@ -50,7 +51,7 @@ const navLinks = [
     <!-- Mobile Menu Button -->
     <button
       @click="mobileMenuOpen = !mobileMenuOpen"
-      class="lg:hidden text-gray-300 hover:text-brand-primary transition-colors"
+      class="lg:hidden text-slate-300 hover:text-brand-primary transition-colors"
     >
       <svg
         x-show="!mobileMenuOpen"
@@ -97,7 +98,7 @@ const navLinks = [
           <a
             @click="mobileMenuOpen = false"
             href={link.href}
-            class="text-lg font-medium text-gray-300 hover:text-brand-primary transition-colors"
+            class="text-lg font-medium text-slate-300 hover:text-brand-primary transition-colors"
           >
             {link.name}
           </a>
@@ -106,7 +107,7 @@ const navLinks = [
       <a
         @click="mobileMenuOpen = false"
         href="#contacto"
-        class="w-full text-center bg-brand-primary text-brand-dark px-6 py-4 rounded-xl font-bold"
+        class="w-full text-center bg-gradient-to-r from-brand-primary to-brand-accent text-white px-6 py-4 rounded-xl font-bold"
       >
         Cotiza tu proyecto
       </a>

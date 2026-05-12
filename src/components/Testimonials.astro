@@ -5,7 +5,7 @@ const testimonials = [
     role: "Video Blogger & Creator",
     specialty: "Digital Content Strategy",
     content: "The team is capable, honest, direct and responsive. High quality delivery within expected time.",
-    avatar: "https://ui-avatars.com/api/?name=Marco+Calderone&background=2DCE89&color=0A0A0B",
+    avatar: "https://ui-avatars.com/api/?name=Marco+Calderone&background=00A896&color=FFFFFF",
     theme: "tech"
   },
   {
@@ -13,7 +13,7 @@ const testimonials = [
     role: "CEO Nhoashops",
     specialty: "Retail Innovator",
     content: "Arcadys Web captó la esencia de Nhoashops desde el minuto uno. El E-commerce es fluido, visualmente impactante y ha mejorado significativamente nuestras ventas online.",
-    avatar: "https://ui-avatars.com/api/?name=Daniel+Rospligliosi&background=2DCE89&color=0A0A0B",
+    avatar: "https://ui-avatars.com/api/?name=Daniel+Rospligliosi&background=00A896&color=FFFFFF",
     theme: "tech"
   },
   {
@@ -21,7 +21,7 @@ const testimonials = [
     role: "Tattoo Artist & CEO",
     specialty: "Luxury Fine Line",
     content: "Excelentes, muy atentos a las exigencias hechas por mi, responden rapido, muy atentos y entienden perfectamente la estética de lujo que busco en mi marca.",
-    avatar: "https://ui-avatars.com/api/?name=Illermary+Canelon&background=2DCE89&color=0A0A0B",
+    avatar: "https://ui-avatars.com/api/?name=Illermary+Canelon&background=00A896&color=FFFFFF",
     theme: "artistic"
   },
   {
@@ -29,33 +29,33 @@ const testimonials = [
     role: "Professional Tattooer",
     specialty: "EM Studio Founder",
     content: "Cumplieron con lo que quería, me encanta mi pagina web!!! Es rápida, moderna y mis clientes no dejan de elogiar el diseño artístico.",
-    avatar: "https://ui-avatars.com/api/?name=Elscar+Mendoza&background=2DCE89&color=0A0A0B",
+    avatar: "https://ui-avatars.com/api/?name=Elscar+Mendoza&background=00A896&color=FFFFFF",
     theme: "artistic"
   },
   {
     name: "Rafa Marín González",
     role: "Director de Proyectos",
     content: "Estamos muy contentos con la implicación y los conocimientos que tiene Ha estado muy atenta a las necesidades y aportando soluciones muy profesionales",
-    avatar: "https://ui-avatars.com/api/?name=Rafa+Marin&background=2DCE89&color=0A0A0B",
+    avatar: "https://ui-avatars.com/api/?name=Rafa+Marin&background=00A896&color=FFFFFF",
     theme: "tech"
   },
   {
     name: "Renzo DCS",
     role: "Emprendedor Digital",
     content: "Excelentes profesionales, comprometidos con el trabajo y los objetivos del proyecto. La calidad técnica superó nuestras expectativas.",
-    avatar: "https://ui-avatars.com/api/?name=Renzo+DCS&background=2DCE89&color=0A0A0B",
+    avatar: "https://ui-avatars.com/api/?name=Renzo+DCS&background=00A896&color=FFFFFF",
     theme: "tech"
   }
 ];
 ---
 
-<section id="testimonios" class="py-32 bg-[#050505] relative overflow-hidden">
+<section id="testimonios" class="py-32 bg-transparent relative overflow-hidden">
   <!-- Dynamic background beams -->
   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] bg-brand-primary/5 blur-[180px] rounded-full -z-10 animate-pulse-slow"></div>
 
   <div class="container mx-auto px-6">
     <div class="text-center max-w-4xl mx-auto mb-20 reveal">
-      <div class="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-xs font-black uppercase tracking-[0.4em] mb-8">
+      <div class="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-brand-primary/5 border border-brand-primary/10 text-brand-primary text-xs font-black uppercase tracking-[0.4em] mb-8">
         Testimonios que Inspiran
       </div>
       <h2 class="text-6xl lg:text-9xl font-black font-outfit text-white mb-8 leading-none tracking-tighter">
@@ -79,14 +79,15 @@ const testimonials = [
         }
       }`}
       x-init="startAutoplay()"
-      class="max-w-6xl mx-auto relative group"
+      @mouseenter="stopAutoplay()"
+      @mouseleave="startAutoplay()"
+      class="max-w-5xl mx-auto relative min-h-[500px] lg:min-h-[460px] flex items-center"
     >
-      <!-- Carousel Wrapper -->
-      <div class="relative min-h-[600px] lg:min-h-[550px] flex items-stretch overflow-hidden py-10">
-        {testimonials.map((t, i) => (
+      <div class="relative w-full h-full">
+        {testimonials.map((t, index) => (
           <div 
-            x-show={`activeSlide === ${i}`}
-            x-transition:enter="transition ease-out duration-1000 transform"
+            x-show={`activeSlide === ${index}`}
+            x-transition:enter="transition ease-out duration-700 transform"
             x-transition:enter-start="opacity-0 translate-x-12 scale-95"
             x-transition:enter-end="opacity-100 translate-x-0 scale-100"
             x-transition:leave="transition ease-in duration-500 transform absolute inset-0"
@@ -99,16 +100,7 @@ const testimonials = [
               <!-- Animated Border Beam -->
               <div class="absolute inset-0 rounded-[3.5rem] border-beam border-beam-active opacity-30"></div>
 
-              <div class={`relative flex-1 flex flex-col p-12 lg:p-16 rounded-[3.5rem] border border-white/5 transition-all duration-700 overflow-hidden ${t.theme === 'artistic' ? 'bg-gradient-to-br from-[#0A0A0B]/90 to-[#121215]/95' : 'glass-dark'}`}>
-                
-                {/* Artistic Texture for Tattoo Artists */}
-                {t.theme === 'artistic' && (
-                  <div class="absolute inset-0 opacity-10 pointer-events-none">
-                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_2px_2px,_rgba(45,206,137,0.3)_1px,_transparent_0)] bg-[size:32px_32px]"></div>
-                    <div class="absolute top-0 right-0 w-80 h-80 bg-brand-primary/10 blur-3xl rounded-full"></div>
-                  </div>
-                )}
-
+              <div class="relative flex-1 flex flex-col p-12 lg:p-16 rounded-[3.5rem] border border-white/5 transition-all duration-700 overflow-hidden glass shadow-2xl shadow-black/40">
                 <div class="flex flex-col h-full relative z-10">
                   <div class="flex justify-between items-start mb-10">
                     <div class="text-brand-primary/60">
@@ -116,14 +108,9 @@ const testimonials = [
                         <path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H16.017C15.4647 8 15.017 8.44772 15.017 9V12C15.017 12.5523 14.5693 13 14.017 13H12.017C11.4647 13 11.017 12.5523 11.017 12V9C11.017 6.79086 12.8079 5 15.017 5H19.017C21.2261 5 23.017 6.79086 23.017 9V15C23.017 18.3137 20.3307 21 17.017 21H14.017ZM3.01701 21L3.01701 18C3.01701 16.8954 3.91245 16 5.01701 16H8.01701C8.56929 16 9.01701 15.5523 9.01701 15V9C9.01701 8.44772 8.56929 8 8.01701 8H5.01701C4.46473 8 4.01701 8.44772 4.01701 9V12C4.01701 12.5523 3.56929 13 3.01701 13H1.01701C0.46473 13 0.0170107 12.5523 0.0170107 12V9C0.0170107 6.79086 1.80787 5 4.01701 5H8.01701C10.2261 5 12.017 6.79086 12.017 9V15C12.017 18.3137 9.33072 21 6.01701 21H3.01701Z" />
                       </svg>
                     </div>
-                    {t.theme === 'artistic' && (
-                      <div class="px-5 py-2 rounded-full border border-brand-primary/30 text-brand-primary text-xs font-black uppercase tracking-widest bg-brand-primary/5">
-                        Artist Spotlight
-                      </div>
-                    )}
                   </div>
 
-                  <blockquote class={`text-white font-medium leading-[1.3] mb-12 flex-grow font-outfit ${t.theme === 'artistic' ? 'text-3xl lg:text-4xl italic tracking-tight' : 'text-2xl lg:text-3xl'}`}>
+                  <blockquote class="text-slate-200 font-medium leading-[1.3] mb-12 flex-grow font-outfit text-2xl lg:text-3xl">
                     "{t.content}"
                   </blockquote>
 
@@ -136,19 +123,12 @@ const testimonials = [
                           alt={t.name} 
                           class="w-20 h-20 rounded-2xl relative z-10 border-2 border-white/10" 
                         />
-                        {t.theme === 'artistic' && (
-                          <div class="absolute -bottom-2 -right-2 bg-brand-primary text-brand-dark p-1.5 rounded-lg z-20 shadow-lg">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                            </svg>
-                          </div>
-                        )}
                       </div>
                       <div>
                         <div class="text-white text-2xl font-black font-outfit tracking-tighter mb-1">{t.name}</div>
                         <div class="flex flex-col">
                           <span class="text-brand-primary font-bold text-xs tracking-[0.2em] uppercase">{t.role}</span>
-                          {t.specialty && <span class="text-gray-500 text-[10px] font-bold uppercase tracking-widest">{t.specialty}</span>}
+                          {t.specialty && <span class="text-slate-400 text-[10px] font-bold uppercase tracking-widest">{t.specialty}</span>}
                         </div>
                       </div>
                     </div>
@@ -161,7 +141,7 @@ const testimonials = [
                            </svg>
                          ))}
                        </div>
-                       <div class="text-[10px] text-gray-500 font-bold uppercase tracking-[0.3em] flex items-center gap-2">
+                       <div class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.3em] flex items-center gap-2">
                          <span class="w-1.5 h-1.5 rounded-full bg-brand-primary"></span>
                          Verificado
                        </div>
@@ -175,34 +155,15 @@ const testimonials = [
       </div>
 
       <!-- Navigation Dots -->
-      <div class="flex justify-center gap-4 mt-8">
+      <div class="absolute -bottom-12 left-1/2 -translate-x-1/2 flex gap-3">
         {testimonials.map((_, i) => (
           <button 
-            @click={`activeSlide = ${i}; stopAutoplay(); startAutoplay()`}
-            class="h-1.5 rounded-full transition-all duration-500"
-            :class={`activeSlide === ${i} ? 'w-10 bg-brand-primary' : 'w-2 bg-white/20 hover:bg-white/40'`}
+            @click={`activeSlide = ${i}`}
+            class="w-3 h-3 rounded-full transition-all duration-300"
+            :class={`activeSlide === ${i} ? 'bg-brand-primary w-8' : 'bg-slate-800'`}
           ></button>
         ))}
       </div>
-
-      <!-- Side Controls -->
-      <button 
-        @click="activeSlide = (activeSlide - 1 + slides.length) % slides.length; stopAutoplay(); startAutoplay()"
-        class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 lg:-translate-x-20 opacity-0 group-hover:opacity-100 transition-all duration-500 p-4 text-white hover:text-brand-primary"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-        </svg>
-      </button>
-
-      <button 
-        @click="activeSlide = (activeSlide + 1) % slides.length; stopAutoplay(); startAutoplay()"
-        class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 lg:translate-x-20 opacity-0 group-hover:opacity-100 transition-all duration-500 p-4 text-white hover:text-brand-primary"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-        </svg>
-      </button>
     </div>
   </div>
 </section>

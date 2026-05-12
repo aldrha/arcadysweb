@@ -7,15 +7,15 @@ const stats = [
 ];
 ---
 
-<section class="py-20 relative overflow-hidden bg-brand-primary">
+<section class="py-24 relative overflow-hidden bg-gradient-to-r from-[#00A896] via-[#0089BD] to-[#0066FF]">
   <div class="container mx-auto px-6 relative z-10">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12" id="stats-grid">
       {stats.map((stat, i) => (
-        <div class="text-center text-brand-dark stat-item">
-          <div class="text-4xl lg:text-6xl font-black font-outfit mb-2">
+        <div class="text-center text-white stat-item">
+          <div class="text-5xl lg:text-7xl font-black font-outfit mb-2">
             <span class="stat-counter" data-target={stat.value}>0</span>{stat.suffix}
           </div>
-          <div class="text-brand-dark/80 font-bold uppercase tracking-widest text-xs lg:text-sm">
+          <div class="text-white/85 font-black uppercase tracking-[0.2em] text-xs lg:text-sm">
             {stat.label}
           </div>
         </div>
